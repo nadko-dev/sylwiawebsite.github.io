@@ -1,0 +1,406 @@
+/* Core elements */
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: white;
+  color: black;
+  line-height: 1.8;
+  letter-spacing: 0.15em;
+}
+
+section {
+  width: 100%;
+  margin: 0%;
+  padding: 0%;
+}
+
+h2 {
+  font-size: 12rem;
+  margin: 5%;
+  padding: 5% 0%;
+}
+
+/* Navigation Bar */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0%;
+  padding: 3% 0%;
+  width: 100%;
+  background: #fafafa;
+  backdrop-filter: blur(10px);
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.logo {
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  height: 40%;
+  margin: 0%;
+  text-align: center;
+  font-weight: 500;
+}
+
+.homepage {
+  text-decoration: none;
+  color: black;
+  text-align: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  margin-left: 3%;
+}
+
+nav {
+  text-align: right;
+  padding-top: 1%;
+  margin-top: 5%;
+  font-size: 1.2rem;
+}
+
+/* Hero Section */
+
+.container-fluid {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.banner {
+  width: 100%;
+  height: 650px;
+  padding: 0%;
+  margin: 0%;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-family: "Cormorant Garamond", serif;
+  max-width: 900px;
+}
+
+.hero-content {
+  text-align: left;
+  margin: 10% 5%;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 40px;
+  text-decoration: none;
+  color: black;
+  padding-bottom: 8px;
+  position: relative;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: black;
+  transition: width 0.3s ease;
+}
+
+.cta:hover::after {
+  width: calc(100% + 20%);
+}
+
+/* Craft */
+
+#craft {
+  padding-bottom: 5%;
+}
+
+.about-me {
+  text-align: center;
+  margin: 10% 15%;
+  width: 70%;
+}
+
+.text {
+  font-size: 1.2rem;
+}
+
+.image {
+  margin: 5% 15%;
+  width: 70%;
+}
+
+/* Services */
+
+.service {
+  width: 60%;
+  margin: 1% 20%;
+  display: flex;
+  justify-content: space-between;
+  padding: 3% 0;
+}
+
+#services .cta {
+  margin: 5%;
+}
+
+/* Gallery */
+
+/* Existing gallery styles */
+
+.gallery-item-small {
+  width: 80%;
+  height: 90%;
+  margin: 0% 10%;
+}
+
+.gallery-item-wide {
+  height: 90%;
+  margin-right: 5%;
+  width: 95%;
+}
+
+/* Gallery hover */
+
+.gallery-item-small,
+.gallery-item-wide {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item-small:hover,
+.gallery-item-wide:hover {
+  transform: scale(1.02);
+}
+
+/* Lightbox */
+
+.portfolio-lightbox {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+.portfolio-lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portfolio-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Close button */
+
+.portfolio-close {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 50px;
+  font-weight: 300;
+  line-height: 1;
+
+  z-index: 10001;
+}
+
+.portfolio-close:hover {
+  opacity: 0.7;
+}
+
+/* Navigation arrows */
+
+.portfolio-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  text-decoration: none;
+  font-size: 50px;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+
+  transition: all 0.3s ease;
+  z-index: 10001;
+}
+
+.portfolio-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.portfolio-prev {
+  left: 30px;
+}
+
+.portfolio-next {
+  right: 30px;
+}
+
+/* Make gallery images feel clickable */
+.gallery-item-small,
+.gallery-item-wide {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item-small:hover,
+.gallery-item-wide:hover {
+  transform: scale(1.02);
+}
+
+/* Lightbox */
+.portfolio-lightbox {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+.portfolio-lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portfolio-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.portfolio-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.portfolio-close:hover {
+  opacity: 0.7;
+}
+
+#portfolio .cta {
+  margin-left: 5%;
+}
+
+/* Contact */
+
+#contact .contact {
+  width: 90%;
+  margin: 0% 5%;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+}
+
+input,
+textarea {
+  border: none;
+  border-bottom: 1px solid black;
+  background: transparent;
+  padding: 15px 0;
+  outline: none;
+  box-shadow: none;
+}
+
+button {
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 5%;
+  width: fit-content;
+}
+
+.contact-info {
+  margin-top: 20%;
+}
+.contact-info a {
+  text-decoration: none;
+  color: black;
+  font-size: 1rem;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  padding: 5%;
+  background-color: #fafafa;
+  margin-top: 5%;
+  color: black;
+}
+
+.footer a {
+  text-decoration: none;
+  color: black;
+}
+
+/* Responsiveness  */
+
+@media (max-width: 767px) {
+  nav {
+    text-align: center;
+    margin-top: 5%;
+  }
+  .banner {
+    width: 100%;
+    height: auto;
+  }
+}
